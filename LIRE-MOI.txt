@@ -1,0 +1,43 @@
+Binah — Version 1.9 pilote
+Gérer ses finances avec sagesse.
+
+1. ESSAYER SUR WINDOWS (sans coder)
+Extraire le ZIP. Dans le dossier, ouvrir index.html dans Chrome ou Edge, ou ouvrir directement le fichier BINAH.html fourni séparément. Cliquer sur « Essayer la démo » pour tester avec des chiffres fictifs. L’application démarre sinon vide. Le stockage d’un fichier HTML ouvert directement peut varier selon le navigateur ; garde le fichier au même emplacement et sauvegarde tes données avant de le déplacer. Ne saisis pas tes vrais chiffres avant d’avoir testé sauvegarde et restauration.
+
+2. INSTALLER SUR IPHONE ET IPAD (sans abonnement)
+Créer un compte gratuit sur https://github.com/signup si nécessaire. Sur GitHub, créer un dépôt public nommé binah (New repository). Décompresser le ZIP, puis utiliser Add file > Upload files pour téléverser les fichiers index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png à la racine du dépôt (le guide est facultatif). Valider avec Commit changes. Dans Settings > Pages, choisir Deploy from a branch, branche main, dossier / (root), puis Save. Une fois l’adresse HTTPS disponible dans Pages, ouvrir cette adresse dans Safari sur iPhone/iPad. Menu Partager > Sur l’écran d’accueil > Ajouter. Ouvrir depuis l’icône, laisser charger, puis vérifier en mode avion. Le dépôt ne doit contenir QUE les fichiers publics de l’application, jamais les sauvegardes ni relevés personnels. Les conditions de GitHub peuvent évoluer ; aucun abonnement ni carte bancaire requis pour cette méthode tant que l’offre gratuite le permet.
+
+3. COMMENCER AVEC TES DONNÉES
+Dans Paramètres, effacer la démo (si chargée). Créer les comptes avec leurs soldes de départ, et un compte « Espèces ». Configurer le revenu régulier prévu, les budgets, la dîme, les offrandes. Enregistrer les revenus réels comme réguliers ou complémentaires pour éviter de les compter deux fois. Le revenu prévu est un montant de planification, non un crédit bancaire. Les retraits sont des virements vers Espèces. Les soldes évoluent selon les mouvements associés aux comptes. Les charges fixes restent prévues jusqu’à confirmation du paiement. Les sommes réservées aux projets sont des enveloppes virtuelles ; elles ne représentent pas un virement bancaire. Les dépenses de projets restent dans les dépenses générales. Si financées par une réserve, choisir la case correspondante au moment de la saisie. Les prévisions sont des estimations ; vérifier les données et plafonds.
+
+4. IMPORTER LA PREMIÈRE BASE KAKEIBO
+Dans l’ancienne application, ouvrir Plus > Sauvegarde > Exporter. Dans BINAH, ouvrir Paramètres > Restaurer, choisir le fichier JSON et confirmer. Les mouvements historiques ne sont pas affectés automatiquement aux comptes, pour ne pas recalculer deux fois les anciens soldes manuels. Vérifier les comptes, budgets, projets, catégories et mouvements repris. Les budgets par défaut du Kakeibo sont conservés comme modèles. Exporter d’abord une sauvegarde de BINAH si tu y as déjà saisi des données.
+
+5. IMPORT BANCAIRE ET SAUVEGARDES
+Mouvements > Importer CSV : choisir le fichier ou coller un tableau avec en-têtes, sélectionner le compte, associer les colonnes, vérifier la nature, les catégories et doublons possibles. Les virements doivent être saisis manuellement comme virements internes. Ne pas importer des relevés superposés sans contrôler les doublons. Les formats PDF, Excel, OFX et OCR ne sont pas pris en charge dans cette version.
+Paramètres > Sauvegarde chiffrée permet de créer un fichier .binah protégé par mot de passe (AES-GCM, clé dérivée par PBKDF2). Conserver le mot de passe : il est indispensable à la restauration. Export JSON non chiffré disponible avec avertissement. La base active n’est pas chiffrée par BINAH. Protéger les appareils par leur verrouillage habituel.
+
+6. RETROUVER LES DONNÉES SUR PLUSIEURS APPAREILS
+Exporter une sauvegarde chiffrée, la transférer via Fichiers, AirDrop ou autre moyen de ton choix, puis la restaurer sur l’autre appareil. La restauration remplace les données, elle ne fusionne pas les modifications. Évite de modifier simultanément deux copies ; désigne un appareil principal. Il n’y a pas de synchronisation automatique dans cette version. Les données restent locales, aucune API payante et aucune facturation intégrée. Les sauvegardes sont indispensables car le navigateur peut effacer son stockage.
+
+7. LIMITES ET TESTS
+Version 1 : tableau de bord, comptes, transactions, espèces, budgets, calendriers, comparatif des tickets moyens, projets et échéanciers, générosité, bilan, CSV et sauvegardes. Les alertes s’affichent lorsque l’application est ouverte. Pas de notification en arrière-plan, OCR, lecture PDF, synchronisation en ligne, widget iOS dynamique ni banque connectée. Les polices Manrope/Cormorant sont demandées en CSS mais non embarquées ; remplacement par les polices système/Georgia si elles ne sont pas disponibles. Le monogramme BINAH est intégré.
+Tests réalisés : syntaxe JavaScript ; navigation sur Chromium en environnement de test, saisie d’une dépense en espèces, virement interne, versement objectif, simulation d’enregistrement local, format mobile. Le navigateur de test ne permet pas de naviguer vers un fichier ou un site de test ; stockage simulé pour les tests UI. Le stockage réel, le chiffrement via navigateur, les restaurations et l’installation hors ligne sur iOS doivent être vérifiés avant utilisation de données sensibles.
+
+Version 1.1 : prénom personnalisable dans Paramètres > Mon profil, aide contextuelle (?), guide Premiers pas et espace Épargne & projets. Sauvegarde les données avant de changer de fichier.
+
+Version 1.2 : Mouvements > Importer CSV reconnaît le récapitulatif mensuel Google Sheets. Choisir le mois et l’année puis confirmer. Les données figurent dans Mes budgets et Bilan mensuel, séparément des transactions.
+
+Version 1.3 : import des tableaux Dépenses/Revenus côte à côte, confirmation de devise, guide après import, reprise des plafonds, tableau prévu/réel, dépense rapide et méditations tournantes.
+
+Version 1.4 : textes bibliques Louis Segond 1910 (Wikisource), messages tournants sur accueil et Foi & générosité, vérification de sauvegarde chiffrée sans restauration, statut des exports et guide iCloud. Aucune synchronisation automatique. Vérifier la sauvegarde et effectuer un test de restauration sur une copie de test avant de confier des données réelles.
+
+NOUVEAUTÉS 1.6 : Renommer mes onglets (Paramètres > Mon profil), Dîme & offrandes, galerie et pages de détail des projets. Le tableau répétitif Prévu / réel est retiré ; les budgets et archives restent disponibles. Aucun iCloud nécessaire. Garde une sauvegarde chiffrée sur ton PC et une seconde copie indépendante si possible.
+
+VERSION 1.7 — Paramètres > Apparence : thèmes prédéfinis et teintes personnalisées. Logo et icônes identiques. Les préférences sont sauvegardées avec les données.
+
+VERSION 1.8 — Nom affiché en minuscules : binah. Logo et icônes inchangés. Identifiants de stockage et formats de sauvegarde conservés.
+
+VERSION 1.9 — Binah (B majuscule), lettres resserrées, slogan « Gérer ses finances avec sagesse ». Monogramme, icônes et formats de sauvegarde inchangés.
+
+VERSION 2.0 — Deux univers complets : Burgundy · Bordeaux et Bleu azur (dégradés, navigation, cartes, graphiques et surfaces). Logo et icônes inchangés.

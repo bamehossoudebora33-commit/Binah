@@ -1,0 +1,91 @@
+Binah 1.9 — installation et synchronisation privée (VERSION PILOTE)
+================================================================
+Objectif : zéro abonnement, aucune carte bancaire. Ne jamais activer Blaze.
+La synchronisation est codée mais n'a pas été testée sur un vrai compte Firebase.
+Commencer exclusivement avec des données d'essai non sensibles. Le dossier contient
+le code public de BINAH, aucune sauvegarde personnelle et aucun identifiant privé.
+
+1. AVANT TOUT : sauvegarde de ta version actuelle de Binah
+Ouvre la version où se trouvent tes vraies données. Paramètres > Sauvegarde chiffrée.
+Choisis une phrase de passe forte et unique, conserve-la ailleurs (gestionnaire de
+mots de passe ou papier en lieu sûr). Enregistre le fichier .binah dans un dossier
+privé, puis utilise « Vérifier une sauvegarde ». Garde une deuxième copie indépendante.
+N'envoie jamais ce fichier sur GitHub, même chiffré.
+
+2. HÉBERGER BINAH GRATUITEMENT SUR GITHUB PAGES
+Crée un compte gratuit sur https://github.com/signup et confirme ton e-mail.
+Crée un dépôt public nommé binah (https://github.com/new). Extrais l'archive ZIP.
+Dans le dépôt, Add file > Upload files. Dépose index.html, sw.js,
+manifest.webmanifest, icon-192.png et icon-512.png directement à la racine.
+Ne dépose aucun fichier personnel, sauvegarde, ticket ou relevé bancaire.
+Clique Commit changes. Dans Settings > Pages, choisis Deploy from a branch,
+main, / (root), Save. Ouvre l'adresse HTTPS affichée dans Pages lorsque le site
+est publié. Conserve la même adresse à l'avenir pour garder le stockage local.
+Le code est public, les opérations et les sauvegardes ne sont pas incluses.
+
+3. CRÉER UN ESPACE FIREBASE PRIVÉ (Spark seulement)
+Ouvre https://console.firebase.google.com/ avec un compte Google.
+Crée un projet, par exemple binah-personnel (identifiant unique). Désactive Google
+Analytics s'il est proposé. Vérifie que le forfait reste Spark (sans facturation).
+Dans Vue d'ensemble du projet, ajoute une application Web (icône </>), puis
+enregistre-la. Aucun outil de compilation ni SDK à installer pour BINAH.
+Dans les paramètres de l'application Web, repère projectId et apiKey.
+Ce sont des identifiants de configuration publics, pas un mot de passe.
+Ne crée pas de clé de compte de service et ne copie pas de clé privée.
+Dans Authentication > Commencer > Sign-in method, active E-mail/Mot de passe.
+Dans Authentication > Users, ajoute TON utilisateur avec ton e-mail et un mot de
+passe fort, unique. Ne communique jamais ce mot de passe à ChatGPT ou à quelqu'un.
+Dans Firestore Database > Créer une base de données, choisis la base (default),
+une région de l'Union européenne disponible sur Spark et le mode production.
+N'utilise pas le mode test. Ne choisis pas d'option payante.
+
+4. CONFIGURATION DANS BINAH (sur son adresse HTTPS)
+Paramètres > Synchronisation privée > Configurer Firebase : saisis projectId et apiKey.
+Clique Connecter mon espace. Utilise ton compte Firebase et une AUTRE phrase de
+chiffrement longue et unique (au moins 16 caractères). Confirme-la. Garde-la en lieu
+sûr : sans elle, le contenu de la copie distante est irrécupérable.
+Une première erreur d'autorisation est normale si les règles ne sont pas publiées.
+Clique Règles privées puis Copier les règles. Dans Firebase > Firestore > Règles,
+remplace les règles par le texte généré et clique Publier. Il limite les lectures
+et écritures au seul identifiant de ton compte. Ne rends jamais la base publique.
+Reviens dans BINAH et clique Synchroniser maintenant. Sur l'appareil principal,
+clique Créer la première copie pour autoriser le premier envoi (avec données d'essai).
+Si une copie distante existe déjà, elle ne sera pas écrasée par cette action.
+
+5. TESTER SUR IPHONE ET IPAD
+Ouvre exactement la même adresse HTTPS dans Safari. Partager > Sur l'écran d'accueil
+(ouvrir comme app web si proposé), Ajouter. Lance BINAH depuis son icône.
+Dans les paramètres, refais la configuration avec les mêmes projectId et apiKey,
+le même compte et la même phrase de chiffrement. Sur un nouvel appareil, un conflit
+initial est possible même si l'app est vide. Dans Résoudre un conflit, sauvegarde
+la copie locale, télécharge la copie distante, vérifie les sauvegardes et confirme
+Adopter la copie distante. Ne fais cela qu'en sachant quelles données seront remplacées.
+Teste une dépense fictive, attends « Synchronisée », puis ouvre l'autre appareil.
+Teste aussi le mode avion, puis le retour en ligne. Ne saisis pas de vraies données
+avant d'avoir vérifié l'ensemble, y compris les règles de confidentialité.
+
+6. REPRISE DE TES VRAIES DONNÉES
+Ne mélange pas les données d'essai avec tes finances. Après les tests, le plus sûr
+est de créer un nouveau projet Firebase Spark dédié aux vraies données, de refaire
+la configuration et de restaurer ta sauvegarde 1.4 sur l'appareil principal avant
+la première copie distante. Déconnecte la synchro avant toute restauration.
+Utilise ensuite le nouveau projet sur les autres appareils et adopte la copie distante.
+
+7. LIMITES DE LA VERSION PILOTE
+- Synchronisation uniquement lorsque BINAH est ouvert, connecté et que la session
+  est active. La phrase de chiffrement et les jetons de connexion restent en mémoire,
+  donc une nouvelle connexion peut être nécessaire après fermeture complète.
+- Copie complète chiffrée limitée à 850 000 octets, photos comprises. Si trop grande,
+  aucun envoi, aucun effacement : sauvegarde manuelle requise. Une future architecture
+  par blocs pourra lever cette limite. La synchronisation ne chiffre pas la base locale.
+- En cas de modifications sur deux appareils, aucune fusion automatique ; garde les
+  deux copies et décide laquelle reprendre. Évite les saisies sur deux appareils
+  simultanément et plusieurs onglets du même navigateur. Ne quitte pas l'appareil
+  avant le statut Synchronisée. Garde les sauvegardes indépendantes.
+- Pas d'abonnement, mais quotas gratuits et disponibilités des services externes.
+  Ne jamais activer de facturation. Si un service échoue, travaille localement.
+- Le code de synchronisation utilise AES-GCM 256, PBKDF2-SHA256 600 000 itérations,
+  sel et nonce aléatoires, contrôle de version avant écriture. Tests du coeur avec
+  serveur simulé ; pas d'audit indépendant ni validation réelle Firebase/iOS.
+
+NOUVEAUTÉS 1.6 : Renommer mes onglets (Paramètres > Mon profil), Dîme & offrandes, galerie et pages de détail des projets. Le tableau répétitif Prévu / réel est retiré ; les budgets et archives restent disponibles. Aucun iCloud nécessaire. Garde une sauvegarde chiffrée sur ton PC et une seconde copie indépendante si possible.
